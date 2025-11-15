@@ -1,4 +1,6 @@
 node_modules
 .env
-financeflow-firebas-admin.json
+finEase-firebas-admin.json
+.vercel
+
 .vercel

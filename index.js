@@ -47,7 +47,8 @@ const verifyFirebaseToken = async (req, res, next) => {
   }
 };
 
-const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.cewig2g.mongodb.net/?appName=Cluster0`;
+// const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.cewig2g.mongodb.net/?appName=Cluster0`;
+const uri = "mongodb+srv://finEaseDB:Zo1VYG4wQ5lNgWns@cluster0.jsnoqru.mongodb.net/?appName=Cluster0";
 
 const client = new MongoClient(uri, {
   serverApi: {
@@ -59,10 +60,10 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    // await client.connect();
+    await client.connect();
 
-    const db = client.db("financeflowBDUser");
-    const addtranstionCollection = db.collection("addtranstion");
+    const db = client.db("finEaseDB");
+    const addtranstionCollection = db.collection("transtionAdded");
     const usersCollections = db.collection("users");
     // Users API
 
@@ -107,7 +108,7 @@ async function run() {
     });
 
     // Transtion API
-    app.get("/addtranstion", logger, verifyFirebaseToken, async (req, res) => {
+    app.get("/transtionAdded", logger, verifyFirebaseToken, async (req, res) => {
       const email = req.query.email;
       const query = {};
       if (email) {
@@ -120,7 +121,7 @@ async function run() {
       res.send(result);
     });
 
-    app.get("/addtranstion/:id", async (req, res) => {
+    app.get("/transtionAdded/:id", async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) };
       const cursor = await addtranstionCollection.findOne(query);
@@ -168,7 +169,7 @@ async function run() {
       }
     });
 
-    app.patch("/addtranstion/:id", async (req, res) => {
+    app.patch("/transtionAdded/:id", async (req, res) => {
       const id = req.params.id;
       const updatedTransaction = req.body;
 
@@ -186,20 +187,20 @@ async function run() {
       res.send(result);
     });
 
-    app.post("/addtranstion", async (req, res) => {
+    app.post("/transtionAdded", async (req, res) => {
       const newAddTransition = req.body;
       const result = await addtranstionCollection.insertOne(newAddTransition);
       res.send(result);
     });
 
-    app.delete("/addtranstion/:id", async (req, res) => {
+    app.delete("/transtionAdded/:id", async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) };
       const result = await addtranstionCollection.deleteOne(query);
       res.send(result);
     });
 
-    // await client.db("admin").command({ ping: 1 });
+    await client.db("admin").command({ ping: 1 });
     console.log(
       "Pinged your deployment. You successfully connected to MongoDB!"
     );
